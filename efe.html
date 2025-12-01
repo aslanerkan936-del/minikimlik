@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Kimlik – Çocuk Acil Durum Bilekliği</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f0f7ff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      padding: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #2563eb;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .btn-outline {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      background: white;
+      color: #0f172a;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 2.5rem 0 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.06);
+      color: #2563eb;
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .hero-title span {
+      color: #2563eb;
+    }
+
+    .hero-text {
+      font-size: 0.98rem;
+      color: #475569;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-secondary {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .hero-highlight {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin-top: 0.6rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #ffffff, #dbeafe);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+    }
+
+    /* BİLEKLİK – SOL PEMBE / SAĞ MAVİ */
+
+    .bracelet-mock {
+      width: 100%;
+      height: 180px;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at 20% 30%, #bfdbfe, #1d4ed8);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .bracelet-band {
+      width: 82%;
+      height: 72px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #f472b6 0%,
+        #f9a8d4 42%,
+        #e5e7eb 50%,
+        #60a5fa 58%,
+        #3b82f6 100%
+      );
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qr-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: white;
+      border: 3px solid #e5e7eb;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.23);
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .info-card {
+      background: rgba(15, 23, 42, 0.85);
+      color: white;
+      border-radius: 0.9rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .info-card small {
+      color: #cbd5f5;
+      display: block;
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .info-chip {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.15);
+      font-size: 0.7rem;
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      white-space: nowrap;
+    }
+
+    /* SECTIONS GENEL */
+
+    section {
+      padding: 2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #0f172a;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-tag {
+      font-size: 0.75rem;
+      color: #2563eb;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .bullet-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    details {
+      background: white;
+      border-radius: 0.8rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    details p {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    /* CTA + FOOTER */
+
+    .cta {
+      margin: 2rem 0 1rem;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 1.4rem;
+      padding: 1.6rem 1.4rem;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .cta h2 {
+      font-size: 1.3rem;
+    }
+
+    .cta p {
+      font-size: 0.9rem;
+      color: #e0e7ff;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+
+    .cta-note {
+      font-size: 0.8rem;
+      color: #c7d2fe;
+    }
+
+    footer {
+      padding: 1rem 0 1.5rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .footer-icons {
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .footer-icons span {
+      cursor: default;
+    }
+
+    /* POPUP DEMO */
+
+    #popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 1rem;
+    }
+
+    #popup-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.2rem 1.1rem;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.6);
+      font-size: 0.9rem;
+    }
+
+    #popup-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    #popup-card p {
+      margin-bottom: 0.25rem;
+      color: #475569;
+    }
+
+    #popup-card button {
+      margin-top: 0.9rem;
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 0.8rem;
+      border: none;
+      background: #ef4444;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-wrap">
+        <img src="mini_kimlik_logo.png" alt="Mini Kimlik Logo" class="logo-img">
+        <div>
+          <div class="logo">Mini Kimlik</div>
+          <div class="tagline">Çocuğunuzun bileğinde akıllı güvenlik</div>
+        </div>
+      </div>
+      <button class="btn-outline" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">
+        Sık Sorulan Sorular
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          QR kodlu çocuk acil durum bilekliği
+        </div>
+
+        <h1 class="hero-title">
+          <span>Mini Kimlik</span> ile acil durumda bilgiler
+          <br> saniyeler içinde erişilebilir.
+        </h1>
+
+        <p class="hero-text">
+          Mini Kimlik, çocukların bileğine takılan QR kodlu acil durum bilekliğidir.
+          QR kodu okutan kişi; sadece ebeveynin izin verdiği iletişim ve sağlık
+          bilgilerine hızlıca ulaşır. Kontrol tamamen sizdedir.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openDemo()">Acil Durum Kartını Gör</button>
+          <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+            Nasıl Çalışıyor?
+          </button>
+        </div>
+
+        <div class="hero-secondary">
+          Şarj gerektirmez, her zaman hazır.
+        </div>
+
+        <div class="hero-highlight">
+          <div class="dot"></div>
+          <span>Acil durumda bilgiye erişim süresini dakikalardan saniyelere indirir.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="bracelet-mock">
+          <div class="bracelet-band">
+            <img src="qr.png" alt="QR Kod" class="qr-img">
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <small>Örnek acil durum kartı metni</small>
+            <div>“Bu bileklik Mini Kimlik sistemiyle kayıtlıdır. Lütfen aile ile iletişime geçin.”</div>
+          </div>
+          <div class="info-chip">Kan Grubu: 0 Rh+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NASIL ÇALIŞIR -->
+    <section id="how">
+      <h2 class="section-title">Mini Kimlik nasıl çalışır?</h2>
+      <p class="section-subtitle">
+        Üç basit adımda çocuklar için görünmez bir güvenlik ağı oluşturur.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-tag">Adım 1</div>
+          <h3>Bilekliği takın</h3>
+          <p>Her çocuk için benzersiz QR kodlu, dayanıklı silikon bir bileklik takarsınız.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-tag">Adım 2</div>
+          <h3>Profil bilgilerini girin</h3>
+          <p>Ebeveyn panelinden iletişim ve gerekli sağlık bilgilerini ekleyerek dijital kartı hazırlarsınız.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-tag">Adım 3</div>
+          <h3>Acil durumda QR okutulur</h3>
+          <p>QR kodu okutan kişi, sadece izin verdiğiniz bilgileri anında görür.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖZELLİKLER -->
+    <section>
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Çocuklar için geliştirildi, ebeveynler için tasarlandı.</h2>
+          <p class="section-subtitle">
+            Mini Kimlik, şarj gerektirmeyen, düşük maliyetli ve ölçeklenebilir bir güvenlik çözümüdür.
+          </p>
+
+          <ul class="bullet-list">
+            <li><div class="bullet-icon">✓</div> Su geçirmez, hafif ve hipoalerjenik silikon yapı.</li>
+            <li><div class="bullet-icon">✓</div> Bilgiler ebeveyn panelinden istenildiği an güncellenebilir.</li>
+            <li><div class="bullet-icon">✓</div> Okul, kamp, kreş gibi toplu alanlarda toplu aktive edilebilir.</li>
+            <li><div class="bullet-icon">✓</div> E-ihracata uygun, hafif ve postalaması ucuz.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">
+            Mini Kimlik ebeveynlere ne kazandırır?
+          </h3>
+
+          <ul class="bullet-list">
+            <li><div class="bullet-icon">+</div> Kaybolma anlarında hızlı koordinasyon sağlar.</li>
+            <li><div class="bullet-icon">+</div> Alerji ve sağlık uyarıları net şekilde görünür.</li>
+            <li><div class="bullet-icon">+</div> Tatil ve kalabalık alanlarda ekstra güvenlik sağlar.</li>
+            <li><div class="bullet-icon">+</div> Şarj gerektirmez, her zaman çalışır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="section-title">Sık sorulan sorular</h2>
+      <p class="section-subtitle">Ebeveynlerin ve yatırımcıların en merak ettiği sorular.</p>
+
+      <div class="faq-list">
+        <details open>
+          <summary>QR kodu okutan herkes tüm bilgilere ulaşabilir mi?</summary>
+          <p>Hayır. Görünecek bilgiler tamamen ebeveynin seçtiği alanlarla sınırlıdır.</p>
+          <p>Sadece telefon numarası bile açılabilir veya kan grubu gibi ek bilgiler eklenebilir.</p>
+        </details>
+
+        <details>
+          <summary>Veriler nasıl saklanıyor?</summary>
+          <p>Tüm veriler KVKK uyumlu şekilde şifrelenmiş bir sistemde saklanır.</p>
+        </details>
+
+        <details>
+          <summary>Bu proje hangi desteklerle uyumlu?</summary>
+          <p>KOSGEB Ar-Ge, TÜBİTAK BİGG, Teknopark kuluçka programları ve genç girişimci desteği ile uyumludur.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Mini Kimlik’i hayata geçirmek için bir adım kaldı.</h2>
+      <p>AR-GE aşamasındaki bu yerli çözümü, devlet destekleriyle büyütmeyi hedefliyoruz.</p>
+
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="openDemo()">Acil Durum Kartı Demosu</button>
+        <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+          Proje Akışını Gör
+        </button>
+      </div>
+
+      <div class="cta-note">Tüm bilgiler ebeveyn tarafından yönetilir ve değiştirilebilir.</div>
+    </section>
+
+    <footer>
+      <div class="footer-icons">
+        <span>Instagram</span>
+        <span>X</span>
+        <span>Mail</span>
+      </div>
+      © <span id="year"></span> Mini Kimlik · Aslan Efe Güçlü – Proje sunumu
+    </footer>
+  </div>
+
+  <!-- DEMO POPUP -->
+  <div id="popup">
+    <div id="popup-card">
+      <h3>Acil Durum Kartı – Örnek</h3>
+      <p><strong>İsim:</strong> Ayşe Yılmaz</p>
+      <p><strong>Yaş:</strong> 6</p>
+      <p><strong>Kan Grubu:</strong> 0 Rh+</p>
+      <p><strong>Alerji:</strong> Fıstık alerjisi</p>
+      <p><strong>Ebeveyn:</strong> 0 (555) 555 55 55</p>
+      <p><strong>Not:</strong> Önce ebeveyni arayın.</p>
+      <button onclick="closeDemo()">Kapat</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function openDemo() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closeDemo() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+</body>
+</html>
